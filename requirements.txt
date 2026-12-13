@@ -1,0 +1,13 @@
+fastapi
+pydantic
+uvicorn
+python-dotenv
+langchain-openai
+langgraph
+yfinance
+langchain
+langchain-core
+langfuse
+# FinBERT financial sentiment analysis
+torch==2.15.0
+transformers==5.27.1

@@ -1,0 +1,392 @@
+
+/* =========================================
+   MarketInsight - Global Theme
+========================================= */
+
+:root {
+  --bg-primary: rgba(10, 10, 15, 0.98);
+  --bg-secondary: rgba(20, 20, 30, 0.95);
+  --bg-hover: rgba(30, 30, 45, 0.98);
+
+  --border-color: rgba(255, 255, 255, 0.15);
+  --border-hover: rgba(255, 255, 255, 0.25);
+
+  --text-primary: rgba(255, 255, 255, 0.95);
+  --text-secondary: rgba(255, 255, 255, 0.85);
+
+  --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, 0.4);
+
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================================
+   Base Styles
+========================================= */
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 100dvh;
+  overflow: hidden;
+  position: fixed;
+
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+
+  background: #05080d !important;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: transparent !important;
+}
+
+.app-container {
+  width: 100%;
+  height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  isolation: isolate;
+
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    sans-serif;
+
+  /* Side image with clean black center */
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(3, 12, 22, 0.20) 0%,
+      rgba(3, 12, 22, 0.18) 17%,
+      #05080d 25%,
+      #05080d 70%,
+      rgba(3, 12, 22, 0.18) 78%,
+      rgba(3, 12, 22, 0.20) 100%
+    ),
+    url("/market-bg.jpg");
+
+  background-size: 100% 100%, cover;
+  background-position: center center, calc(50% + 35px) center;
+  background-repeat: no-repeat;
+}
+
+.app-container * {
+  font-family: inherit !important;
+}
+
+/* =========================================
+   OpenUI Main Containers
+========================================= */
+
+.openui-agent-container,
+.openui-agent-thread-container,
+.openui-agent-thread-wrapper,
+.openui-agent-thread-chat-panel,
+.openui-agent-thread-scroll-container,
+.openui-agent-thread-scroll-area,
+.openui-agent-thread-messages {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Remove dark gradients from chat scrolling area */
+
+.openui-agent-thread-scroll-container::before,
+.openui-agent-thread-scroll-container::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+}
+
+/* =========================================
+   Header
+========================================= */
+
+.openui-agent-mobile-header {
+  background: rgba(5, 17, 30, 0.72) !important;
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(120, 190, 220, 0.12);
+}
+
+/* =========================================
+   Welcome Composer
+========================================= */
+
+.openui-agent-desktop-welcome-composer {
+  background: transparent !important;
+  backdrop-filter: none;
+  border: none;
+}
+
+/* =========================================
+   Chat Input
+========================================= */
+
+.openui-agent-thread-composer__input-wrapper {
+  background: rgba(7, 18, 30, 0.88) !important;
+  backdrop-filter: blur(14px);
+
+  border: 1px solid rgba(120, 190, 220, 0.25);
+  border-radius: 24px;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   Conversation Starter Cards
+========================================= */
+
+.openui-agent-conversation-starter-item-card {
+  background: rgba(7, 18, 30, 0.88) !important;
+  backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(120, 190, 220, 0.20);
+  border-radius: 14px;
+
+  transition: var(--transition-smooth);
+}
+
+.openui-agent-conversation-starter-item-card:hover {
+  background: rgba(12, 30, 46, 0.96) !important;
+  border-color: rgba(70, 210, 230, 0.45);
+}
+
+/* =========================================
+   Recommendations Overlay
+========================================= */
+
+.recommendations-overlay {
+  position: relative;
+  z-index: 10;
+
+  margin: 0 auto 1rem;
+  width: 100%;
+  max-width: 800px;
+  padding: 0 1rem;
+}
+
+.recommendations-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  width: 100%;
+}
+
+.recommendation-box {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+
+  padding: 1rem;
+  cursor: pointer;
+
+  transition: var(--transition-smooth);
+  backdrop-filter: blur(10px);
+
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+
+  position: relative;
+  overflow: hidden;
+
+  box-shadow: var(--shadow-sm);
+}
+
+.recommendation-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    transparent 100%
+  );
+
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.recommendation-box:hover::before {
+  opacity: 1;
+}
+
+.recommendation-box:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-hover);
+
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.recommendation-box:active {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.recommendation-box:focus {
+  outline: 2px solid rgba(99, 102, 241, 0.5);
+  outline-offset: 2px;
+}
+
+/* Recommendation Icon */
+
+.recommendation-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  line-height: 1;
+
+  filter: grayscale(0.2);
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+.recommendation-box:hover .recommendation-icon {
+  filter: grayscale(0);
+  transform: scale(1.1);
+}
+
+/* Recommendation Text */
+
+.recommendation-text {
+  margin: 0;
+
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  font-weight: 500;
+
+  flex: 1;
+  transition: color 0.3s ease;
+}
+
+.recommendation-box:hover .recommendation-text {
+  color: var(--text-primary);
+}
+
+/* =========================================
+   Tablet Layout
+========================================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .recommendations-overlay {
+    max-width: 700px;
+  }
+
+  .app-container {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(3, 12, 22, 0.22) 0%,
+        #05080d 23%,
+        #05080d 72%,
+        rgba(3, 12, 22, 0.22) 100%
+      ),
+      url("/market-bg.jpg");
+  }
+}
+
+/* =========================================
+   Mobile Layout
+========================================= */
+
+@media (max-width: 768px) {
+  .app-container {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(3, 12, 22, 0.25) 0%,
+        #05080d 15%,
+        #05080d 85%,
+        rgba(3, 12, 22, 0.25) 100%
+      ),
+      url("/market-bg.jpg");
+
+    background-size: 100% 100%, cover;
+    background-position: center center;
+  }
+
+  .recommendations-container {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .recommendation-box {
+    padding: 0.875rem;
+  }
+
+  .recommendation-icon {
+    font-size: 1.25rem;
+  }
+
+  .recommendation-text {
+    font-size: 0.8125rem;
+  }
+
+  .recommendations-overlay {
+    padding: 0 0.75rem;
+  }
+}
+
+/* =========================================
+   Accessibility
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+
+/* Fix chat header and scrolling message overlap */
+
+.openui-agent-thread-chat-panel {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 0 !important;
+}
+
+.openui-agent-thread-header {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  width: 100% !important;
+  min-height: 44px !important;
+  flex: 0 0 44px !important;
+  z-index: 10 !important;
+  background: rgba(5, 12, 22, 0.96) !important;
+  backdrop-filter: blur(12px);
+}
+
+.openui-agent-thread-wrapper {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+
+.openui-agent-thread-scroll-container {
+  min-height: 0 !important;
+}
