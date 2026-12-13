@@ -218,6 +218,7 @@ These are local development checks, not a claim of a completed public deployment
 
 ## Repository structure
 
+```text
 AI-Powered-Stock-Market-Analyzer/
 |
 |-- main.py
@@ -239,31 +240,26 @@ AI-Powered-Stock-Market-Analyzer/
 |   |-- components/
 |   |   |-- __init__.py
 |   |   `-- agent.py
-|   |
 |   |-- tests/
 |   |   |-- test_market_news_contract.py
 |   |   `-- test_news_relevance.py
-|   |
 |   `-- utils/
+|       |-- __init__.py
 |       |-- logger.py
 |       |-- tools.py
 |       |-- sentiment.py
 |       `-- news_relevance.py
 |
 |-- frontend/
-|   |-- package.json
-|   |-- package-lock.json
 |   |-- public/
-|   |   |-- icon.png
-|   |   `-- market-bg.jpg
-|   |
-|   `-- src/
-|       |-- App.tsx
-|       |-- App.css
-|       |-- library.ts
-|       `-- components/
-|           |-- MarketNewsDashboard.tsx
-|           `-- MarketNewsDashboard.css
+|   |-- src/
+|   |   |-- App.tsx
+|   |   |-- App.css
+|   |   |-- library.ts
+|   |   `-- components/
+|   |       |-- MarketNewsDashboard.tsx
+|   |       `-- MarketNewsDashboard.css
+|   `-- package.json
 |
 `-- docs/
     `-- images/
