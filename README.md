@@ -10,7 +10,7 @@ MarketInsight is a conversational stock-market research assistant that brings co
 
 ---
 
-## ðŸ“¸ Project Screenshots
+## Project Screenshots
 
 ### MarketInsight AI Chatbot
 
@@ -218,31 +218,56 @@ These are local development checks, not a claim of a completed public deployment
 
 ## Repository structure
 
-```text
-MarketInsight/
-â”œâ”€â”€ main.py
-â”œâ”€â”€ requirements.txt
-â”œâ”€â”€ .env.example                 # Template only; create a private .env locally
-â”œâ”€â”€ MarketInsight/
-â”‚   â”œâ”€â”€ components/
-â”‚   â”‚   â””â”€â”€ agent.py             # LangGraph agent and system instructions
-â”‚   â”œâ”€â”€ tests/
-â”‚   â”‚   â”œâ”€â”€ test_market_news_contract.py
-â”‚   â”‚   â””â”€â”€ test_news_relevance.py
-â”‚   â””â”€â”€ utils/
-â”‚       â”œâ”€â”€ tools.py             # Market, company, and news tools
-â”‚       â”œâ”€â”€ sentiment.py         # FinBERT inference and aggregation helpers
-â”‚       â””â”€â”€ news_relevance.py    # Company/news relevance checks
-â”œâ”€â”€ frontend/
-â”‚   â”œâ”€â”€ public/                  # Static assets
-â”‚   â””â”€â”€ src/
-â”‚       â”œâ”€â”€ App.tsx
-â”‚       â”œâ”€â”€ library.ts
-â”‚       â””â”€â”€ components/
-â”‚           â”œâ”€â”€ MarketNewsDashboard.tsx
-â”‚           â””â”€â”€ MarketNewsDashboard.css
-â””â”€â”€ README.md
-```
+AI-Powered-Stock-Market-Analyzer/
+|
+|-- main.py
+|-- requirements.txt
+|-- package.json
+|-- pyproject.toml
+|-- render.yaml
+|-- uv.lock
+|-- .python-version
+|-- .gitignore
+|-- LICENSE
+|-- README.md
+|
+|-- config/
+|   |-- __init__.py
+|   `-- config.py
+|
+|-- MarketInsight/
+|   |-- components/
+|   |   |-- __init__.py
+|   |   `-- agent.py
+|   |
+|   |-- tests/
+|   |   |-- test_market_news_contract.py
+|   |   `-- test_news_relevance.py
+|   |
+|   `-- utils/
+|       |-- logger.py
+|       |-- tools.py
+|       |-- sentiment.py
+|       `-- news_relevance.py
+|
+|-- frontend/
+|   |-- package.json
+|   |-- package-lock.json
+|   |-- public/
+|   |   |-- icon.png
+|   |   `-- market-bg.jpg
+|   |
+|   `-- src/
+|       |-- App.tsx
+|       |-- App.css
+|       |-- library.ts
+|       `-- components/
+|           |-- MarketNewsDashboard.tsx
+|           `-- MarketNewsDashboard.css
+|
+`-- docs/
+    `-- images/
+        `-- marketinsight-chat-experience.png
 
 ## Deployment considerations
 
